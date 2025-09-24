@@ -15,15 +15,28 @@ void addTask(TodoList *list, const char *title){
     }
     Task newTask;
     newTask.id = list->count + 1;
-    strncpy(new.Task.title, title, MAX_TITLE_LENGHT - 1);
+    strncpy(newTask.title, title, MAX_TITLE_LENGHT - 1);
     newTask.completed = 0;
-    list->tasks[list->count] = newTask;
+    list->task[list->count] = newTask;
     list->count++;
     printf("Task added: %s\n", title);
 }
+/*
+итого как происходит добавление задач
+формальные параметры - указатель ТуДу на массив задач и некий титл
+сначала проверяем на максимальные задачи массив типа ТуДу, чтобы он не был заполнен
+потом делаем переменную для новой задачи типа Таск
+счетчику задач прибавляем 1
+копируем из строки формальных параметров в строку фактиских параметров новой перменной типа Таск
+Ограничиваем конечно же количество копируемых символов
+маркер комплитед зануляем - почему?
+потом в массив типа ТУДУЛист добавляем эту новую переменную типа Таск
+и счетчик в ТудуЛист увеличиваем на 1
+выводим сообщение что добавлено
+*/
 //вывод всех задач
 void printTasks(const TodoList *list){
-    if (list->count == 0){
+    if (list->count == 0){ //проверка пустого листа и если лист пуст - вывод сообщения
         printf("task lists is empty\n");
         return;
     }
@@ -41,18 +54,18 @@ void printTasks(const TodoList *list){
 void deleteTask(TodoList *list, int id){
     int found = 0 ;
     for (int i = 0; i<list->count; i++){
-        if (list->tasks[i].id == id){
+        if (list->task[i].id == id){
         for (int j =i; j<list->count-1; j++){
-            list->tasks[j] = list->tasks[j+1];
+            list->task[j] = list->task[j+1];
         }
         list->count--;
         found = 1;
-        printf("task deleted \n", id);
+        printf("task deleted \n %d", id);
         break;
     }
 }
     if (!found){
-    printf("task ID not found \n", id);
+    printf("task ID not found \n %d", id);
     }
 }
 
@@ -82,12 +95,12 @@ int main(){
                 addTask(&list, title);
                 break;
             case 2:
-                PrintTasks(&list);
+                printTasks(&list);
                 break;
             case 3:
                 printf("Enter a task for delete: ");
                 scanf("%d", &id);
-                deleteTask(&lust, id);
+                deleteTask(&list, id);
                 break;
             case 0:
                 printf("Exit...\n");
