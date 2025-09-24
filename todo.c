@@ -68,6 +68,16 @@ void deleteTask(TodoList *list, int id){
     printf("task ID not found \n %d", id);
     }
 }
+void ReadFile(char *name)
+{
+    FILE *file = (name, "r");
+    if (file ==NULL)
+    {
+        printf("ошибка открытия файла \n");
+        return;
+    }
+    fclose(file);
+}
 
 int main(){
     TodoList list;
@@ -82,6 +92,7 @@ int main(){
         printf("1. Add task \n");
         printf("2. Show task \n");
         printf("3. Delete task \n");
+        printf("4. Open file \n");
         printf("0. Exit \n");
         printf("Select action: ");
         scanf("%d", &choice);
@@ -102,6 +113,8 @@ int main(){
                 scanf("%d", &id);
                 deleteTask(&list, id);
                 break;
+            case 4:
+            
             case 0:
                 printf("Exit...\n");
                 break;
