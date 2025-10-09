@@ -2,7 +2,7 @@
 #include <string.h>
 #include "todo.h"
 
-//инициализация списка
+//инициализация списка, начало типа
 void initTodoList(TodoList *list){
     list->count = 0;
 }
@@ -68,15 +68,54 @@ void deleteTask(TodoList *list, int id){
     printf("task ID not found \n %d", id);
     }
 }
-void ReadFile(char *name)
+
+/*
+функиция открытия и записи файла
+*/
+
+void ReadFile(TodoList *tlist, char *name)
 {
-    FILE *file = (name, "r");
+    FILE *file = fopen(name, "rb");
     if (file ==NULL)
     {
         printf("ошибка открытия файла \n");
         return;
     }
+    size_t result = fread(tlist, sizeof(TodoList), 1, file);
+
+    if (result == 1)
+    {
+        printf ("Файл успешно загружен. Задач: %d \n", tlist->count);
+    }
+    else
+    {
+        printf("Ошибка чтения файла\n");
+    }
+    
     fclose(file);
+}
+
+//АРГУМЕНТЫ - (ЧТО, РАЗМЕР_ОДНОГО, СКОЛЬКО, КУДА)
+void WriteFile(const TodoList *tlist, const char *name)
+{
+    FILE *file = fopen(name, "wb");
+    if (file == NULL)
+    {
+        printf("Ошибка открытия файла \n");
+        return;
+    }
+    size_t result = fwrite(tlist, sizeof(TodoList), 1, file);
+    fclose(file);
+
+    if (result ==1) 
+    {
+        printf ("Список сохранился. Задач %d %s", tlist->count, "штук");
+    }
+    else
+    {
+        printf("не получается \n");
+    }
+    
 }
 
 int main(){
@@ -86,6 +125,7 @@ int main(){
     int choice;
     char title[MAX_TITLE_LENGHT];
     int id;
+    char filename[100];
 
     do{
         printf("\n MENU: \n");
@@ -93,6 +133,7 @@ int main(){
         printf("2. Show task \n");
         printf("3. Delete task \n");
         printf("4. Open file \n");
+        printf("5. Save file \n");
         printf("0. Exit \n");
         printf("Select action: ");
         scanf("%d", &choice);
@@ -114,7 +155,20 @@ int main(){
                 deleteTask(&list, id);
                 break;
             case 4:
-            
+                printf("Enter a filename: \n");
+                getchar();
+                fgets(filename, sizeof(filename), stdin);
+                filename[strcspn(filename, "\n")] = 0;
+                ReadFile(&list, filename);
+                break;
+            case 5:
+                printf("Enter a filename: \n");
+                getchar();
+                fgets(filename, sizeof(filename),stdin);
+                filename[strcspn(filename, "\n")]=0; //убираем символ перевода строки
+                WriteFile(&list, filename);
+                break;
+
             case 0:
                 printf("Exit...\n");
                 break;
