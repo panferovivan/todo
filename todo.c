@@ -134,6 +134,7 @@ int main(){
         printf("3. Delete task \n");
         printf("4. Open file \n");
         printf("5. Save file \n");
+        printf("6. Edit Task \n");
         printf("0. Exit \n");
         printf("Select action: ");
         scanf("%d", &choice);
