@@ -1,5 +1,3 @@
-#include <stdio.h>
-#include <string.h>
 #include "todo.h"
 
 //инициализация списка, начало типа

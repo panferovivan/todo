@@ -1,3 +1,7 @@
+#ifndef TODO_H
+#define TODO_H
+#include <stdio.h>
+#include <string.h>
 #define MAX_TASKS 100
 #define MAX_TITLE_LENGHT 100
 
@@ -26,5 +30,11 @@ typedef struct {
 
 ТудуЛист - массив задач и их количество, в котором уже хранятся переменные типа ТАСК
 */
-
+void initTodoList(TodoList *list);
+void addTask(TodoList *list, const char *title);
+void printTasks(const TodoList *list);
+void deleteTask(TodoList *list, int id);
+void ReadFile(TodoList *tlist, char *name);
+void WriteFile(const TodoList *tlist, const char *name);
+#endif
 
