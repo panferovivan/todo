@@ -23,10 +23,15 @@ analyze: $(SOURCES)
 tidy: $(SOURCES)
 	clang-tidy $(SOURCES) -checks=* -- $(CLANG_FLAGS)
 
+format:
+	clang-format -i $(SOURCES) $(HEADERS)
+
 clean:
 	rm -f $(OBJECTS) $(TARGET)
 
 run: $(TARGET)
 	./$(TARGET)
 
-.PHONY: clean run check analyze tidy
+.PHONY: clean run check analyze tidy format
+
+

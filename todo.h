@@ -5,20 +5,20 @@
 #define MAX_TASKS 100
 #define MAX_TITLE_LENGHT 100
 
-typedef struct{
-    int id;
-    char title[MAX_TITLE_LENGHT];
-    int completed;
+typedef struct {
+  int id;
+  char title[MAX_TITLE_LENGHT];
+  int completed;
 } Task;
-//таски - это задачи
-//структура для хранения задачи (описание и статус)
+// таски - это задачи
+// структура для хранения задачи (описание и статус)
 
 typedef struct {
 
-    Task task[MAX_TASKS];
-    int count;
-}TodoList;
-//массив задач + текущее их количество
+  Task task[MAX_TASKS];
+  int count;
+} TodoList;
+// массив задач + текущее их количество
 
 /*
 ВНИМАНИЕ ОГРАНИЧЕНИЯ:
@@ -28,7 +28,8 @@ typedef struct {
 ДВЕ ПЕРЕМЕННЫХ типа СТРУКТУРА
 ТАСК - это задачи
 
-ТудуЛист - массив задач и их количество, в котором уже хранятся переменные типа ТАСК
+ТудуЛист - массив задач и их количество, в котором уже хранятся переменные типа
+ТАСК
 */
 void initTodoList(TodoList *list);
 void addTask(TodoList *list, const char *title);
@@ -37,4 +38,3 @@ void deleteTask(TodoList *list, int id);
 void ReadFile(TodoList *tlist, char *name);
 void WriteFile(const TodoList *tlist, const char *name);
 #endif
-
