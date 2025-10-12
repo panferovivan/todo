@@ -5,13 +5,14 @@
 #define MAX_TASKS 100
 #define MAX_TITLE_LENGHT 100
 
+// таски - это задачи
+// структура для хранения задачи (описание и статус)
+
 typedef struct {
   int id;
   char title[MAX_TITLE_LENGHT];
   int completed;
 } Task;
-// таски - это задачи
-// структура для хранения задачи (описание и статус)
 
 typedef struct {
 
@@ -37,4 +38,5 @@ void printTasks(const TodoList *list);
 void deleteTask(TodoList *list, int id);
 void ReadFile(TodoList *tlist, char *name);
 void WriteFile(const TodoList *tlist, const char *name);
+void TaskCompleted_mark(TodoList *list, int Task_id);
 #endif

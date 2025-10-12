@@ -99,6 +99,36 @@ void WriteFile(const TodoList *tlist, const char *name) {
   }
 }
 
+void TaskCompleted_mark(TodoList *list, int Task_id)
+  {
+    if (list->count == 0)
+    {
+      printf("пустой список однако... \n");
+      return;
+    }
+    int found = 0;
+    for (int temp_id = 0; temp_id <= list->count-1; temp_id++)
+    {
+      if (Task_id == temp_id)
+      {
+        found = 1;
+        if (list->task[temp_id].completed  == 0)
+        {
+          list->task[temp_id].completed =1;
+          printf ("Задача отмечена ВЫПОЛНЕНО \n");
+        }
+        else if (list->task[temp_id].completed == 1)
+        {
+          list->task[temp_id].completed = 0;
+          printf ("Задача отмечено как НЕВЫПОЛНЕНО \n");
+        }
+        break;
+      }
+    }
+    if (found == 0)
+    printf("Задача не найдена, однако... \n");
+  }
+
 int main() {
   TodoList list;
   initTodoList(&list);
@@ -115,7 +145,7 @@ int main() {
     printf("3. Delete task \n");
     printf("4. Open file \n");
     printf("5. Save file \n");
-    printf("6. Edit Task \n");
+    printf("6. Edit Task mark \n");
     printf("0. Exit \n");
     printf("Select action: ");
     scanf("%d", &choice);
@@ -150,7 +180,11 @@ int main() {
       filename[strcspn(filename, "\n")] = 0; // убираем символ перевода строки
       WriteFile(&list, filename);
       break;
-
+    case 6:
+      printf("Task is OK or NO: \n");
+      scanf("%d", &id);
+      TaskCompleted_mark(list, i);
+      break;
     case 0:
       printf("Exit...\n");
       break;
