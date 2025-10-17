@@ -99,35 +99,52 @@ void WriteFile(const TodoList *tlist, const char *name) {
   }
 }
 
-void TaskCompleted_mark(TodoList *list, int Task_id)
-  {
-    if (list->count == 0)
-    {
-      printf("пустой список однако... \n");
-      return;
-    }
-    int found = 0;
-    for (int temp_id = 0; temp_id <= list->count-1; temp_id++)
-    {
-      if (Task_id == temp_id)
-      {
-        found = 1;
-        if (list->task[temp_id].completed  == 0)
-        {
-          list->task[temp_id].completed =1;
-          printf ("Задача отмечена ВЫПОЛНЕНО \n");
-        }
-        else if (list->task[temp_id].completed == 1)
-        {
-          list->task[temp_id].completed = 0;
-          printf ("Задача отмечено как НЕВЫПОЛНЕНО \n");
-        }
-        break;
-      }
-    }
-    if (found == 0)
-    printf("Задача не найдена, однако... \n");
+void TaskCompleted_mark(TodoList *list, int Task_id) {
+  if (list->count == 0) {
+    printf("пустой список однако... \n");
+    return;
   }
+  int found = 0;
+  for (int temp_id = 0; temp_id <= list->count - 1; temp_id++) {
+    if (Task_id == temp_id) {
+      found = 1;
+      if (list->task[temp_id].completed == 0) {
+        list->task[temp_id].completed = 1;
+        printf("Задача отмечена ВЫПОЛНЕНО \n");
+      } else if (list->task[temp_id].completed == 1) {
+        list->task[temp_id].completed = 0;
+        printf("Задача отмечено как НЕВЫПОЛНЕНО \n");
+      }
+      break;
+    }
+  }
+  if (found == 0)
+    printf("Задача не найдена, однако... \n");
+}
+
+int Save_Text(const char *filename, TodoList *list) {
+  FILE *file = fopen(filename, "w");
+
+  if (file == NULL) {
+    printf("Ошибка открытия файла %s\n", filename);
+    return -1;
+  }
+
+  if (list->count <= 0) {
+    printf("В списке нет задач \n");
+    return -1;
+  }
+
+  for (int i = 0; i < list->count; i++) {
+    Task *task = &list->task[i];
+    fprintf(file, "%d|%s|%d \n", task->id, task->title, task->completed);
+    if (i < list->count - 1) {
+      fprintf(file, "%s", "--------------------------------\n");
+    }
+  }
+  fclose(file);
+  return 0;
+}
 
 int main() {
   TodoList list;
@@ -146,6 +163,7 @@ int main() {
     printf("4. Open file \n");
     printf("5. Save file \n");
     printf("6. Edit Task mark \n");
+    printf("7. Save file text \n");
     printf("0. Exit \n");
     printf("Select action: ");
     scanf("%d", &choice);
@@ -183,7 +201,14 @@ int main() {
     case 6:
       printf("Task is OK or NO: \n");
       scanf("%d", &id);
-      TaskCompleted_mark(list, i);
+      TaskCompleted_mark(&list, id);
+      break;
+    case 7:
+      printf("Enter a filename: \n");
+      getchar();
+      fgets(filename, sizeof(filename), stdin);
+      filename[strcspn(filename, "\n")] = '\0';
+      Save_Text(filename, &list);
       break;
     case 0:
       printf("Exit...\n");
