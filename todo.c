@@ -145,6 +145,21 @@ int Save_Text(const char *filename, TodoList *list) {
   fclose(file);
   return 0;
 }
+int Load_Text(const char *filename, TodoList *list)
+{
+  FILE *file = fopen(filename, "r");
+  
+  if (file == NULL) {
+    printf("Ошибка открытия файла %s\n", filename);
+    return -1;
+  }
+  list->count = 0;
+
+  char line[256];
+
+  
+
+}
 
 int main() {
   TodoList list;

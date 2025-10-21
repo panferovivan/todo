@@ -40,5 +40,6 @@ void ReadFile(TodoList *tlist, char *name);
 void WriteFile(const TodoList *tlist, const char *name);
 void TaskCompleted_mark(TodoList *list, int Task_id);
 int Save_Text(const char *filename, TodoList *list);
+int Load_Text(const char *filename, TodoList *list);
 
 #endif
