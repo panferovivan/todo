@@ -30,8 +30,7 @@ void addTask(TodoList *list, const char *title) {
 */
 // вывод всех задач
 void printTasks(const TodoList *list) {
-  if (list->count ==
-      0) { // проверка пустого листа и если лист пуст - вывод сообщения
+  if (list->count == 0) { // проверка пустого листа и если лист пуст - вывод сообщения
     printf("task lists is empty\n");
     return;
   }
@@ -227,7 +226,7 @@ int main() {
       break;
     case 0:
       printf("Exit...\n");
-      break;
+      break;#define COLOR_CYAN "\033[36m"
     default:
       printf("Incorrect input");
     }
